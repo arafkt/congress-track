@@ -14,7 +14,7 @@ from pathlib import Path
 path = Path(sys.argv[1])
 info = plistlib.loads(path.read_bytes())
 info.update({'SUPublicEDKey': os.environ['SPARKLE_PUBLIC_KEY'],
-             'SUFeedURL': 'https://github.com/ar4ft/congress-track/releases/latest/download/appcast.xml',
+             'SUFeedURL': 'https://github.com/arafkt/congress-track/releases/latest/download/appcast.xml',
              'SURequireSignedFeed': True, 'SUVerifyUpdateBeforeExtraction': True})
 path.write_bytes(plistlib.dumps(info))
 PY
@@ -28,7 +28,7 @@ print(tools[0].parent.resolve())
 PY
 )"
 TAG="$(python3 -c 'import json; print("v" + json.load(open("Release.json"))["version"])')"
-PREFIX="https://github.com/ar4ft/congress-track/releases/download/$TAG/"
+PREFIX="https://github.com/arafkt/congress-track/releases/download/$TAG/"
 # This unsigned fixture validates Ed25519 archive/feed signatures only; no binaries are code signed.
 "$TOOLS/generate_appcast" --disable-nested-code-check --ed-key-file "$CONGRESSTRACK_SPARKLE_KEY_FILE" --maximum-deltas 0 --download-url-prefix "$PREFIX" "$WORK_DIR/updates"
 SIGNATURE="$(python3 scripts/validate-appcast.py "$WORK_DIR/updates/appcast.xml" "$WORK_DIR/updates/CongressTrack-macOS.zip" "$PREFIX")"

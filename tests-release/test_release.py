@@ -69,6 +69,7 @@ class ReleaseTests(unittest.TestCase):
             config.write_plist(file)
             info = plistlib.loads(file.read_bytes())
             self.assertTrue(info["SURequireSignedFeed"])
+            self.assertEqual(info["SUFeedURL"], "https://github.com/arafkt/congress-track/releases/latest/download/appcast.xml")
             self.assertTrue(info["SUVerifyUpdateBeforeExtraction"])
             self.assertTrue(info["SUAutomaticallyUpdate"])
             self.assertFalse(info["SUSendProfileInfo"])
@@ -79,7 +80,7 @@ class ReleaseTests(unittest.TestCase):
 
     def test_appcast_rejects_wrong_archive_size_version_or_origin(self):
         value = config.metadata()
-        prefix = "https://github.com/ar4ft/congress-track/releases/download/v" + value["version"] + "/"
+        prefix = "https://github.com/arafkt/congress-track/releases/download/v" + value["version"] + "/"
         signature = base64.b64encode(bytes(64)).decode()
         with tempfile.TemporaryDirectory() as directory:
             archive = Path(directory) / "CongressTrack-macOS.zip"; archive.write_bytes(b"archive")

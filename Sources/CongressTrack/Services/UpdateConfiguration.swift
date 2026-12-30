@@ -9,7 +9,7 @@ enum UpdateConfiguration {
               info["CFBundleIdentifier"] as? String == "app.congresstrack.mac",
               let feed = info["SUFeedURL"] as? String, let url = URL(string: feed),
               url.scheme == "https", url.host == "github.com",
-              url.path == "/ar4ft/congress-track/releases/latest/download/appcast.xml",
+              url.path == "/arafkt/congress-track/releases/latest/download/appcast.xml",
               let publicKey = info["SUPublicEDKey"] as? String,
               let bytes = Data(base64Encoded: publicKey), bytes.count == 32 else { return false }
         return true

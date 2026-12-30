@@ -21,7 +21,7 @@ class DevelopmentReleaseTests(unittest.TestCase):
     def environment(self):
         return {
             "GITHUB_EVENT_NAME": "push", "GITHUB_REF": "refs/heads/main", "GITHUB_SHA": self.commit,
-            "GITHUB_REPOSITORY": "ar4ft/congress-track", "GITHUB_RUN_ID": "1234", "GITHUB_RUN_ATTEMPT": "1",
+            "GITHUB_REPOSITORY": "arafkt/congress-track", "GITHUB_RUN_ID": "1234", "GITHUB_RUN_ATTEMPT": "1",
             "CONGRESSTRACK_RELEASE": "0",
         }
 

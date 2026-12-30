@@ -16,7 +16,7 @@ def metadata(path=ROOT / "Release.json"):
         raise ValueError("Release version must be a stable X.Y.Z version")
     if type(value.get("build")) is not int or value["build"] <= 0:
         raise ValueError("Release build must be a positive integer")
-    if value.get("repository") != "ar4ft/congress-track" or value.get("minimumSystemVersion") != "14.0":
+    if value.get("repository") != "arafkt/congress-track" or value.get("minimumSystemVersion") != "14.0":
         raise ValueError("Release repository and minimum macOS version must match the app configuration")
     return value
 
@@ -77,7 +77,7 @@ def write_plist(destination):
     }
     if production:
         info.update({
-            "SUFeedURL": "https://github.com/ar4ft/congress-track/releases/latest/download/appcast.xml",
+            "SUFeedURL": "https://github.com/arafkt/congress-track/releases/latest/download/appcast.xml",
             "SUPublicEDKey": public_key,
             "SUEnableAutomaticChecks": True, "SUAutomaticallyUpdate": True, "SUAllowsAutomaticUpdates": True,
             "SUCheckUpdateInterval": 86400, "SUSendProfileInfo": False,
