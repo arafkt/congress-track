@@ -36,7 +36,7 @@ Back up the production key. Losing it interrupts updates; a repository change al
 
 ## 4. Configure GitHub Actions
 
-Open [repository Actions settings](https://github.com/ar4ft/congress-track/settings/secrets/actions). Create these **repository secrets**:
+Open [repository Actions settings](https://github.com/arafkt/congress-track/settings/secrets/actions). Create these **repository secrets**:
 
 | Secret | Value |
 | --- | --- |
@@ -57,15 +57,15 @@ Create these **repository variables** in the Variables tab:
 Alternatively, configure them with the GitHub CLI **on your Mac**, authenticated with repository settings access:
 
 ```bash
-base64 < DeveloperID.p12 | gh secret set MACOS_CERTIFICATE_BASE64 --repo ar4ft/congress-track
-gh secret set MACOS_CERTIFICATE_PASSWORD --repo ar4ft/congress-track
-gh secret set APPLE_API_PRIVATE_KEY --repo ar4ft/congress-track < AuthKey_KEYID.p8
-gh secret set SPARKLE_PRIVATE_KEY --repo ar4ft/congress-track < sparkle-private-key
+base64 < DeveloperID.p12 | gh secret set MACOS_CERTIFICATE_BASE64 --repo arafkt/congress-track
+gh secret set MACOS_CERTIFICATE_PASSWORD --repo arafkt/congress-track
+gh secret set APPLE_API_PRIVATE_KEY --repo arafkt/congress-track < AuthKey_KEYID.p8
+gh secret set SPARKLE_PRIVATE_KEY --repo arafkt/congress-track < sparkle-private-key
 
-gh variable set APPLE_TEAM_ID --repo ar4ft/congress-track --body 'YOUR_TEAM_ID'
-gh variable set APPLE_API_KEY_ID --repo ar4ft/congress-track --body 'YOUR_KEY_ID'
-gh variable set APPLE_API_ISSUER_ID --repo ar4ft/congress-track --body 'YOUR_ISSUER_ID'
-.build/artifacts/sparkle/Sparkle/bin/generate_keys -p | gh variable set SPARKLE_PUBLIC_KEY --repo ar4ft/congress-track
+gh variable set APPLE_TEAM_ID --repo arafkt/congress-track --body 'YOUR_TEAM_ID'
+gh variable set APPLE_API_KEY_ID --repo arafkt/congress-track --body 'YOUR_KEY_ID'
+gh variable set APPLE_API_ISSUER_ID --repo arafkt/congress-track --body 'YOUR_ISSUER_ID'
+.build/artifacts/sparkle/Sparkle/bin/generate_keys -p | gh variable set SPARKLE_PUBLIC_KEY --repo arafkt/congress-track
 ```
 
 `gh secret set MACOS_CERTIFICATE_PASSWORD` prompts for the password; avoid passing it as a command-line argument. After storing the private key, move its exported file into your secure backup location. The repository ignores P12/P8 files and `sparkle-private-key*`, but you should still keep them outside the checkout.
@@ -92,7 +92,7 @@ The release contains `CongressTrack.dmg`, `CongressTrack-macOS.zip`, `appcast.xm
 The latest release's feed lives at:
 
 ```text
-https://github.com/ar4ft/congress-track/releases/latest/download/appcast.xml
+https://github.com/arafkt/congress-track/releases/latest/download/appcast.xml
 ```
 
 Its archive URL points to an immutable, versioned release. Only the final publish step switches the latest feed. Production releases stay public so users can download updates without GitHub authentication. Do not edit signed appcasts or replace update archives after publication.

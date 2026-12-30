@@ -15,7 +15,7 @@ PY
 UPDATES_DIR="$PWD/dist/updates"
 mkdir -p "$UPDATES_DIR"
 cp "$PWD/dist/CongressTrack-macOS.zip" "$UPDATES_DIR/"
-PREFIX="https://github.com/ar4ft/congress-track/releases/download/$RELEASE_TAG/"
+PREFIX="https://github.com/arafkt/congress-track/releases/download/$RELEASE_TAG/"
 "$TOOLS/generate_appcast" --ed-key-file "$CONGRESSTRACK_SPARKLE_KEY_FILE" --maximum-deltas 0 --download-url-prefix "$PREFIX" "$UPDATES_DIR"
 SIGNATURE="$(python3 scripts/validate-appcast.py "$UPDATES_DIR/appcast.xml" "$UPDATES_DIR/CongressTrack-macOS.zip" "$PREFIX")"
 "$TOOLS/sign_update" --ed-key-file "$CONGRESSTRACK_SPARKLE_KEY_FILE" --verify "$UPDATES_DIR/CongressTrack-macOS.zip" "$SIGNATURE"
